@@ -7,12 +7,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
   <script src="https://aframe.io/releases/1.6.0/aframe.min.js"></script>
   <script src="https://cdn.jsdelivr.net/gh/c-frame/aframe-extras@7.4.0/dist/aframe-extras.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/gh/c-frame/aframe-physics-system@4.2.3/dist/aframe-physics-system.min.js"></script>
   <style>
     body { margin: 0; overflow: hidden; }
   </style>
 </head>
 <body>
-  <a-scene background="color: #050508" vr-mode-ui="enabled: true" renderer="antialias: true">
+  <a-scene background="color: #050508" vr-mode-ui="enabled: true" renderer="antialias: true" physics="driver: local; gravity: -9.8">
 
     <!-- Lighting -->
     <a-light type="ambient" color="#333" intensity="0.4"></a-light>
@@ -21,10 +22,12 @@
     <a-light type="point" color="#ffcc88" intensity="0.5" position="0 4 -2" distance="20"></a-light>
 
     <!-- ==================== LOBBY ==================== -->
-    <a-plane position="0 0 8" rotation="-90 0 0" width="22" height="14" color="#2a2a2a" material="roughness: 0.8"></a-plane>
-    <a-plane position="0 3 15" rotation="0 180 0" width="22" height="6" color="#1a1a22"></a-plane>
-    <a-plane position="-11 3 8" rotation="0 90 0" width="14" height="6" color="#1a1a22"></a-plane>
-    <a-plane position="11 3 8" rotation="0 -90 0" width="14" height="6" color="#1a1a22"></a-plane>
+    <!-- Floor (collision) -->
+    <a-plane position="0 0 8" rotation="-90 0 0" width="22" height="14" color="#2a2a2a" material="roughness: 0.8" static-body></a-plane>
+    <!-- Walls (collision) -->
+    <a-plane position="0 3 15" rotation="0 180 0" width="22" height="6" color="#1a1a22" static-body></a-plane>
+    <a-plane position="-11 3 8" rotation="0 90 0" width="14" height="6" color="#1a1a22" static-body></a-plane>
+    <a-plane position="11 3 8" rotation="0 -90 0" width="14" height="6" color="#1a1a22" static-body></a-plane>
     <a-plane position="0 6 8" rotation="90 0 0" width="22" height="14" color="#111"></a-plane>
 
     <!-- Ceiling lights -->
@@ -39,44 +42,45 @@
     <a-text value="IMAX" position="0 4.5 14.5" align="center" color="#ff3333" width="8"></a-text>
     <a-text value="THE ULTIMATE MOVIE EXPERIENCE" position="0 3.8 14.5" align="center" color="#ffffff" width="10"></a-text>
 
-    <!-- ==================== TICKET BOOTH ==================== -->
-    <a-box position="-6 1.1 11" width="4" height="1.2" depth="1.5" color="#5c4033"></a-box>
+    <!-- ==================== TICKET BOOTH (collision) ==================== -->
+    <a-box position="-6 1.1 11" width="4" height="1.2" depth="1.5" color="#5c4033" static-body></a-box>
     <a-plane position="-6 2.2 11.76" width="3.5" height="1.8" color="#aaddff" opacity="0.4" material="transparent: true; side: double"></a-plane>
     <a-text value="TICKETS" position="-6 3.2 11.8" align="center" color="#ffdd44" width="6"></a-text>
-    <a-box position="-7.2 1.8 11.6" width="0.4" height="0.3" depth="0.3" color="#222"></a-box>
-    <a-box position="-4.8 1.8 11.6" width="0.4" height="0.3" depth="0.3" color="#222"></a-box>
+    <a-box position="-7.2 1.8 11.6" width="0.4" height="0.3" depth="0.3" color="#222" static-body></a-box>
+    <a-box position="-4.8 1.8 11.6" width="0.4" height="0.3" depth="0.3" color="#222" static-body></a-box>
 
-    <!-- ==================== CONCESSION STAND ==================== -->
-    <a-box position="6 1.0 11" width="6" height="1.0" depth="2" color="#4a3728"></a-box>
-    <a-box position="6 1.55 11" width="6.2" height="0.1" depth="2.2" color="#666"></a-box>
+    <!-- ==================== CONCESSION STAND (collision) ==================== -->
+    <a-box position="6 1.0 11" width="6" height="1.0" depth="2" color="#4a3728" static-body></a-box>
+    <a-box position="6 1.55 11" width="6.2" height="0.1" depth="2.2" color="#666" static-body></a-box>
 
-    <a-box position="4.5 2.2 10.8" width="1.2" height="1.4" depth="0.8" color="#cc3333"></a-box>
-    <a-cylinder position="4.5 2.9 10.8" radius="0.4" height="0.3" color="#ffcc00"></a-cylinder>
+    <a-box position="4.5 2.2 10.8" width="1.2" height="1.4" depth="0.8" color="#cc3333" static-body></a-box>
+    <a-cylinder position="4.5 2.9 10.8" radius="0.4" height="0.3" color="#ffcc00" static-body></a-cylinder>
     <a-text value="POPCORN" position="4.5 3.2 11.3" align="center" color="#fff" width="3"></a-text>
 
-    <a-cylinder position="5.2 1.75 11.4" radius="0.25" height="0.4" color="#ffdd44"></a-cylinder>
-    <a-cylinder position="5.8 1.75 11.4" radius="0.25" height="0.4" color="#ffdd44"></a-cylinder>
-    <a-cylinder position="6.4 1.75 11.4" radius="0.25" height="0.4" color="#ffdd44"></a-cylinder>
+    <a-cylinder position="5.2 1.75 11.4" radius="0.25" height="0.4" color="#ffdd44" static-body></a-cylinder>
+    <a-cylinder position="5.8 1.75 11.4" radius="0.25" height="0.4" color="#ffdd44" static-body></a-cylinder>
+    <a-cylinder position="6.4 1.75 11.4" radius="0.25" height="0.4" color="#ffdd44" static-body></a-cylinder>
 
-    <a-box position="7.2 2.0 10.8" width="1.5" height="1.0" depth="0.6" color="#2266aa"></a-box>
+    <a-box position="7.2 2.0 10.8" width="1.5" height="1.0" depth="0.6" color="#2266aa" static-body></a-box>
     <a-text value="SNACKS" position="7.2 2.6 11.2" align="center" color="#fff" width="2.5"></a-text>
-    <a-box position="6.9 1.75 11.4" width="0.3" height="0.25" depth="0.2" color="#ff4444"></a-box>
-    <a-box position="7.3 1.75 11.4" width="0.3" height="0.25" depth="0.2" color="#44ff44"></a-box>
-    <a-box position="7.7 1.75 11.4" width="0.3" height="0.25" depth="0.2" color="#4444ff"></a-box>
+    <a-box position="6.9 1.75 11.4" width="0.3" height="0.25" depth="0.2" color="#ff4444" static-body></a-box>
+    <a-box position="7.3 1.75 11.4" width="0.3" height="0.25" depth="0.2" color="#44ff44" static-body></a-box>
+    <a-box position="7.7 1.75 11.4" width="0.3" height="0.25" depth="0.2" color="#4444ff" static-body></a-box>
 
-    <a-cylinder position="8.5 1.75 11.4" radius="0.15" height="0.4" color="#cc0000"></a-cylinder>
-    <a-cylinder position="8.9 1.75 11.4" radius="0.15" height="0.4" color="#0000cc"></a-cylinder>
+    <a-cylinder position="8.5 1.75 11.4" radius="0.15" height="0.4" color="#cc0000" static-body></a-cylinder>
+    <a-cylinder position="8.9 1.75 11.4" radius="0.15" height="0.4" color="#0000cc" static-body></a-cylinder>
 
     <a-text value="CONCESSIONS" position="6 3.3 12.1" align="center" color="#ffaa22" width="6"></a-text>
 
-    <!-- ==================== ENTRANCE TO IMAX ==================== -->
-    <a-box position="-3 1.8 1.5" width="0.4" height="3.6" depth="0.4" color="#222"></a-box>
-    <a-box position="3 1.8 1.5" width="0.4" height="3.6" depth="0.4" color="#222"></a-box>
-    <a-box position="0 3.7 1.5" width="6.4" height="0.4" depth="0.4" color="#222"></a-box>
+    <!-- ==================== ENTRANCE TO IMAX (collision) ==================== -->
+    <a-box position="-3 1.8 1.5" width="0.4" height="3.6" depth="0.4" color="#222" static-body></a-box>
+    <a-box position="3 1.8 1.5" width="0.4" height="3.6" depth="0.4" color="#222" static-body></a-box>
+    <a-box position="0 3.7 1.5" width="6.4" height="0.4" depth="0.4" color="#222" static-body></a-box>
     <a-text value="IMAX" position="0 4.2 1.7" align="center" color="#ff3333" width="5"></a-text>
 
     <!-- ==================== IMAX AUDITORIUM ==================== -->
-    <a-plane position="0 0 -6" rotation="-90 0 0" width="28" height="22" color="#0a0a0a" material="roughness: 0.95"></a-plane>
+    <!-- Floor (collision) -->
+    <a-plane position="0 0 -6" rotation="-90 0 0" width="28" height="22" color="#0a0a0a" material="roughness: 0.95" static-body></a-plane>
 
     <a-video
       id="movieScreen"
@@ -89,54 +93,55 @@
 
     <a-plane position="0 5.5 -14.2" width="21" height="12.25" color="#000"></a-plane>
 
-    <a-plane position="-14 5 -8" rotation="0 90 0" width="16" height="10" color="#050505"></a-plane>
-    <a-plane position="14 5 -8" rotation="0 -90 0" width="16" height="10" color="#050505"></a-plane>
-    <a-plane position="0 5 4" rotation="0 180 0" width="28" height="10" color="#050505"></a-plane>
+    <!-- Walls (collision) -->
+    <a-plane position="-14 5 -8" rotation="0 90 0" width="16" height="10" color="#050505" static-body></a-plane>
+    <a-plane position="14 5 -8" rotation="0 -90 0" width="16" height="10" color="#050505" static-body></a-plane>
+    <a-plane position="0 5 4" rotation="0 180 0" width="28" height="10" color="#050505" static-body></a-plane>
     <a-plane position="0 10 -6" rotation="90 0 0" width="28" height="22" color="#030303"></a-plane>
 
-    <!-- ==================== STADIUM SEATING ==================== -->
+    <!-- ==================== STADIUM SEATING (all have collision) ==================== -->
     <!-- Front row -->
-    <a-box position="-6 0.4 2" width="1.2" height="0.7" depth="1" color="#1a1a1a"></a-box>
-    <a-box position="-6 1.0 2.4" width="1.2" height="0.9" depth="0.15" color="#111"></a-box>
-    <a-box position="-2 0.4 2" width="1.2" height="0.7" depth="1" color="#1a1a1a"></a-box>
-    <a-box position="-2 1.0 2.4" width="1.2" height="0.9" depth="0.15" color="#111"></a-box>
-    <a-box position="2 0.4 2" width="1.2" height="0.7" depth="1" color="#1a1a1a"></a-box>
-    <a-box position="2 1.0 2.4" width="1.2" height="0.9" depth="0.15" color="#111"></a-box>
-    <a-box position="6 0.4 2" width="1.2" height="0.7" depth="1" color="#1a1a1a"></a-box>
-    <a-box position="6 1.0 2.4" width="1.2" height="0.9" depth="0.15" color="#111"></a-box>
+    <a-box position="-6 0.4 2" width="1.2" height="0.7" depth="1" color="#1a1a1a" static-body></a-box>
+    <a-box position="-6 1.0 2.4" width="1.2" height="0.9" depth="0.15" color="#111" static-body></a-box>
+    <a-box position="-2 0.4 2" width="1.2" height="0.7" depth="1" color="#1a1a1a" static-body></a-box>
+    <a-box position="-2 1.0 2.4" width="1.2" height="0.9" depth="0.15" color="#111" static-body></a-box>
+    <a-box position="2 0.4 2" width="1.2" height="0.7" depth="1" color="#1a1a1a" static-body></a-box>
+    <a-box position="2 1.0 2.4" width="1.2" height="0.9" depth="0.15" color="#111" static-body></a-box>
+    <a-box position="6 0.4 2" width="1.2" height="0.7" depth="1" color="#1a1a1a" static-body></a-box>
+    <a-box position="6 1.0 2.4" width="1.2" height="0.9" depth="0.15" color="#111" static-body></a-box>
 
     <!-- Second row -->
-    <a-box position="-6 0.9 0" width="1.2" height="0.7" depth="1" color="#222"></a-box>
-    <a-box position="-6 1.5 0.4" width="1.2" height="0.9" depth="0.15" color="#111"></a-box>
-    <a-box position="-2 0.9 0" width="1.2" height="0.7" depth="1" color="#222"></a-box>
-    <a-box position="-2 1.5 0.4" width="1.2" height="0.9" depth="0.15" color="#111"></a-box>
-    <a-box position="2 0.9 0" width="1.2" height="0.7" depth="1" color="#222"></a-box>
-    <a-box position="2 1.5 0.4" width="1.2" height="0.9" depth="0.15" color="#111"></a-box>
-    <a-box position="6 0.9 0" width="1.2" height="0.7" depth="1" color="#222"></a-box>
-    <a-box position="6 1.5 0.4" width="1.2" height="0.9" depth="0.15" color="#111"></a-box>
-    <a-box position="0 0.3 0" width="16" height="0.3" depth="2.5" color="#111"></a-box>
+    <a-box position="-6 0.9 0" width="1.2" height="0.7" depth="1" color="#222" static-body></a-box>
+    <a-box position="-6 1.5 0.4" width="1.2" height="0.9" depth="0.15" color="#111" static-body></a-box>
+    <a-box position="-2 0.9 0" width="1.2" height="0.7" depth="1" color="#222" static-body></a-box>
+    <a-box position="-2 1.5 0.4" width="1.2" height="0.9" depth="0.15" color="#111" static-body></a-box>
+    <a-box position="2 0.9 0" width="1.2" height="0.7" depth="1" color="#222" static-body></a-box>
+    <a-box position="2 1.5 0.4" width="1.2" height="0.9" depth="0.15" color="#111" static-body></a-box>
+    <a-box position="6 0.9 0" width="1.2" height="0.7" depth="1" color="#222" static-body></a-box>
+    <a-box position="6 1.5 0.4" width="1.2" height="0.9" depth="0.15" color="#111" static-body></a-box>
+    <a-box position="0 0.3 0" width="16" height="0.3" depth="2.5" color="#111" static-body></a-box>
 
     <!-- Third row -->
-    <a-box position="-6 1.5 -2" width="1.2" height="0.7" depth="1" color="#2a2a2a"></a-box>
-    <a-box position="-6 2.1 -1.6" width="1.2" height="0.9" depth="0.15" color="#111"></a-box>
-    <a-box position="-2 1.5 -2" width="1.2" height="0.7" depth="1" color="#2a2a2a"></a-box>
-    <a-box position="-2 2.1 -1.6" width="1.2" height="0.9" depth="0.15" color="#111"></a-box>
-    <a-box position="2 1.5 -2" width="1.2" height="0.7" depth="1" color="#2a2a2a"></a-box>
-    <a-box position="2 2.1 -1.6" width="1.2" height="0.9" depth="0.15" color="#111"></a-box>
-    <a-box position="6 1.5 -2" width="1.2" height="0.7" depth="1" color="#2a2a2a"></a-box>
-    <a-box position="6 2.1 -1.6" width="1.2" height="0.9" depth="0.15" color="#111"></a-box>
-    <a-box position="0 0.9 -2" width="16" height="0.4" depth="2.5" color="#0d0d0d"></a-box>
+    <a-box position="-6 1.5 -2" width="1.2" height="0.7" depth="1" color="#2a2a2a" static-body></a-box>
+    <a-box position="-6 2.1 -1.6" width="1.2" height="0.9" depth="0.15" color="#111" static-body></a-box>
+    <a-box position="-2 1.5 -2" width="1.2" height="0.7" depth="1" color="#2a2a2a" static-body></a-box>
+    <a-box position="-2 2.1 -1.6" width="1.2" height="0.9" depth="0.15" color="#111" static-body></a-box>
+    <a-box position="2 1.5 -2" width="1.2" height="0.7" depth="1" color="#2a2a2a" static-body></a-box>
+    <a-box position="2 2.1 -1.6" width="1.2" height="0.9" depth="0.15" color="#111" static-body></a-box>
+    <a-box position="6 1.5 -2" width="1.2" height="0.7" depth="1" color="#2a2a2a" static-body></a-box>
+    <a-box position="6 2.1 -1.6" width="1.2" height="0.9" depth="0.15" color="#111" static-body></a-box>
+    <a-box position="0 0.9 -2" width="16" height="0.4" depth="2.5" color="#0d0d0d" static-body></a-box>
 
     <!-- Back row -->
-    <a-box position="-6 2.2 -4.5" width="1.2" height="0.7" depth="1" color="#333"></a-box>
-    <a-box position="-6 2.8 -4.1" width="1.2" height="0.9" depth="0.15" color="#111"></a-box>
-    <a-box position="-2 2.2 -4.5" width="1.2" height="0.7" depth="1" color="#333"></a-box>
-    <a-box position="-2 2.8 -4.1" width="1.2" height="0.9" depth="0.15" color="#111"></a-box>
-    <a-box position="2 2.2 -4.5" width="1.2" height="0.7" depth="1" color="#333"></a-box>
-    <a-box position="2 2.8 -4.1" width="1.2" height="0.9" depth="0.15" color="#111"></a-box>
-    <a-box position="6 2.2 -4.5" width="1.2" height="0.7" depth="1" color="#333"></a-box>
-    <a-box position="6 2.8 -4.1" width="1.2" height="0.9" depth="0.15" color="#111"></a-box>
-    <a-box position="0 1.6 -4.5" width="16" height="0.5" depth="2.5" color="#0a0a0a"></a-box>
+    <a-box position="-6 2.2 -4.5" width="1.2" height="0.7" depth="1" color="#333" static-body></a-box>
+    <a-box position="-6 2.8 -4.1" width="1.2" height="0.9" depth="0.15" color="#111" static-body></a-box>
+    <a-box position="-2 2.2 -4.5" width="1.2" height="0.7" depth="1" color="#333" static-body></a-box>
+    <a-box position="-2 2.8 -4.1" width="1.2" height="0.9" depth="0.15" color="#111" static-body></a-box>
+    <a-box position="2 2.2 -4.5" width="1.2" height="0.7" depth="1" color="#333" static-body></a-box>
+    <a-box position="2 2.8 -4.1" width="1.2" height="0.9" depth="0.15" color="#111" static-body></a-box>
+    <a-box position="6 2.2 -4.5" width="1.2" height="0.7" depth="1" color="#333" static-body></a-box>
+    <a-box position="6 2.8 -4.1" width="1.2" height="0.9" depth="0.15" color="#111" static-body></a-box>
+    <a-box position="0 1.6 -4.5" width="16" height="0.5" depth="2.5" color="#0a0a0a" static-body></a-box>
 
     <!-- Aisle lights -->
     <a-sphere position="-8 0.2 1" radius="0.05" color="#2244aa" light="type: point; intensity: 0.15; distance: 3"></a-sphere>
@@ -145,20 +150,24 @@
     <a-sphere position="8 0.7 -1" radius="0.05" color="#2244aa" light="type: point; intensity: 0.15; distance: 3"></a-sphere>
 
     <!-- ==================== PLAYER / CONTROLS ==================== -->
-    <!-- Cross-platform movement: VR joystick, PC WASD, Mobile touch -->
-    <a-entity id="rig" movement-controls="fly: false; speed: 0.15" position="0 0 10">
+    <!-- Player with physics body for collisions + jumping -->
+    <a-entity id="rig" 
+              movement-controls="fly: false; speed: 0.15" 
+              position="0 0 10"
+              dynamic-body="mass: 5; shape: box; linearDamping: 0.9; angularDamping: 0.9"
+              jump-ability="maxJumps: 1; jumpVelocity: 5">
       <a-entity id="camera" camera look-controls="pointerLockEnabled: true" position="0 1.6 0">
         <a-cursor color="#ffffff" raycaster="far: 25"></a-cursor>
       </a-entity>
 
-      <!-- VR Controllers (left and right) -->
+      <!-- VR Controllers -->
       <a-entity id="leftHand" hand-controls="hand: left; handModelStyle: lowPoly; color: #ffcccc"></a-entity>
       <a-entity id="rightHand" hand-controls="hand: right; handModelStyle: lowPoly; color: #ffcccc"></a-entity>
     </a-entity>
 
-    <!-- Welcome text -->
+    <!-- Welcome text with controls -->
     <a-text
-      value="Welcome to the IMAX Experience!\n\nPC: WASD to move, mouse to look\nMobile: Touch and drag to look, use on-screen controls\nVR: Use thumbstick to move\n\nGet tickets → grab snacks → enter the theater"
+      value="Welcome to the IMAX Experience!\n\nPC: WASD to move, Space to jump, mouse to look\nMobile: Touch controls\nVR: Thumbstick to move, A/X button to jump\n\nYou can't walk through seats or counters!"
       position="0 2.8 13"
       rotation="0 180 0"
       align="center"
@@ -167,5 +176,50 @@
     ></a-text>
 
   </a-scene>
+
+  <script>
+    // Simple jump ability component
+    AFRAME.registerComponent('jump-ability', {
+      schema: {
+        maxJumps: {type: 'number', default: 1},
+        jumpVelocity: {type: 'number', default: 5}
+      },
+      init: function () {
+        this.jumps = 0;
+        this.isGrounded = true;
+        
+        // Keyboard jump (Space)
+        this.onKeyDown = (e) => {
+          if (e.code === 'Space') this.tryJump();
+        };
+        window.addEventListener('keydown', this.onKeyDown);
+
+        // VR controller jump (A button on right, X on left)
+        this.el.sceneEl.addEventListener('abuttondown', () => this.tryJump());
+        this.el.sceneEl.addEventListener('xbuttondown', () => this.tryJump());
+      },
+      tryJump: function () {
+        if (this.isGrounded || this.jumps < this.data.maxJumps) {
+          const body = this.el.body;
+          if (body) {
+            body.velocity.set(body.velocity.x, this.data.jumpVelocity, body.velocity.z);
+            this.jumps++;
+            this.isGrounded = false;
+          }
+        }
+      },
+      tick: function () {
+        // Simple ground check
+        const pos = this.el.object3D.position;
+        if (pos.y <= 0.1) {
+          this.isGrounded = true;
+          this.jumps = 0;
+        }
+      },
+      remove: function () {
+        window.removeEventListener('keydown', this.onKeyDown);
+      }
+    });
+  </script>
 </body>
 </html>
