@@ -3,14 +3,16 @@
 <head>
   <meta charset="utf-8">
   <title>VR IMAX Theater</title>
-  <meta name="description" content="IMAX-style VR Movie Theater with Lobby, Ticket Booth, and Snacks">
+  <meta name="description" content="IMAX-style VR Movie Theater - works on VR, Mobile, and PC">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
   <script src="https://aframe.io/releases/1.6.0/aframe.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/gh/c-frame/aframe-extras@7.4.0/dist/aframe-extras.min.js"></script>
   <style>
-    body { margin: 0; }
+    body { margin: 0; overflow: hidden; }
   </style>
 </head>
 <body>
-  <a-scene background="color: #050508" vr-mode-ui="enabled: true">
+  <a-scene background="color: #050508" vr-mode-ui="enabled: true" renderer="antialias: true">
 
     <!-- Lighting -->
     <a-light type="ambient" color="#333" intensity="0.4"></a-light>
@@ -19,18 +21,13 @@
     <a-light type="point" color="#ffcc88" intensity="0.5" position="0 4 -2" distance="20"></a-light>
 
     <!-- ==================== LOBBY ==================== -->
-    <!-- Lobby floor -->
     <a-plane position="0 0 8" rotation="-90 0 0" width="22" height="14" color="#2a2a2a" material="roughness: 0.8"></a-plane>
-
-    <!-- Lobby walls -->
     <a-plane position="0 3 15" rotation="0 180 0" width="22" height="6" color="#1a1a22"></a-plane>
     <a-plane position="-11 3 8" rotation="0 90 0" width="14" height="6" color="#1a1a22"></a-plane>
     <a-plane position="11 3 8" rotation="0 -90 0" width="14" height="6" color="#1a1a22"></a-plane>
-
-    <!-- Ceiling -->
     <a-plane position="0 6 8" rotation="90 0 0" width="22" height="14" color="#111"></a-plane>
 
-    <!-- Ceiling lights in lobby -->
+    <!-- Ceiling lights -->
     <a-sphere position="-5 5.8 6" radius="0.2" color="#ffffcc" light="type: point; intensity: 0.4; distance: 6"></a-sphere>
     <a-sphere position="0 5.8 6" radius="0.2" color="#ffffcc" light="type: point; intensity: 0.4; distance: 6"></a-sphere>
     <a-sphere position="5 5.8 6" radius="0.2" color="#ffffcc" light="type: point; intensity: 0.4; distance: 6"></a-sphere>
@@ -38,7 +35,7 @@
     <a-sphere position="0 5.8 10" radius="0.2" color="#ffffcc" light="type: point; intensity: 0.4; distance: 6"></a-sphere>
     <a-sphere position="5 5.8 10" radius="0.2" color="#ffffcc" light="type: point; intensity: 0.4; distance: 6"></a-sphere>
 
-    <!-- IMAX branding in lobby -->
+    <!-- IMAX branding -->
     <a-text value="IMAX" position="0 4.5 14.5" align="center" color="#ff3333" width="8"></a-text>
     <a-text value="THE ULTIMATE MOVIE EXPERIENCE" position="0 3.8 14.5" align="center" color="#ffffff" width="10"></a-text>
 
@@ -53,24 +50,20 @@
     <a-box position="6 1.0 11" width="6" height="1.0" depth="2" color="#4a3728"></a-box>
     <a-box position="6 1.55 11" width="6.2" height="0.1" depth="2.2" color="#666"></a-box>
 
-    <!-- Popcorn machine -->
     <a-box position="4.5 2.2 10.8" width="1.2" height="1.4" depth="0.8" color="#cc3333"></a-box>
     <a-cylinder position="4.5 2.9 10.8" radius="0.4" height="0.3" color="#ffcc00"></a-cylinder>
     <a-text value="POPCORN" position="4.5 3.2 11.3" align="center" color="#fff" width="3"></a-text>
 
-    <!-- Popcorn buckets -->
     <a-cylinder position="5.2 1.75 11.4" radius="0.25" height="0.4" color="#ffdd44"></a-cylinder>
     <a-cylinder position="5.8 1.75 11.4" radius="0.25" height="0.4" color="#ffdd44"></a-cylinder>
     <a-cylinder position="6.4 1.75 11.4" radius="0.25" height="0.4" color="#ffdd44"></a-cylinder>
 
-    <!-- Snacks -->
     <a-box position="7.2 2.0 10.8" width="1.5" height="1.0" depth="0.6" color="#2266aa"></a-box>
     <a-text value="SNACKS" position="7.2 2.6 11.2" align="center" color="#fff" width="2.5"></a-text>
     <a-box position="6.9 1.75 11.4" width="0.3" height="0.25" depth="0.2" color="#ff4444"></a-box>
     <a-box position="7.3 1.75 11.4" width="0.3" height="0.25" depth="0.2" color="#44ff44"></a-box>
     <a-box position="7.7 1.75 11.4" width="0.3" height="0.25" depth="0.2" color="#4444ff"></a-box>
 
-    <!-- Drinks -->
     <a-cylinder position="8.5 1.75 11.4" radius="0.15" height="0.4" color="#cc0000"></a-cylinder>
     <a-cylinder position="8.9 1.75 11.4" radius="0.15" height="0.4" color="#0000cc"></a-cylinder>
 
@@ -83,10 +76,8 @@
     <a-text value="IMAX" position="0 4.2 1.7" align="center" color="#ff3333" width="5"></a-text>
 
     <!-- ==================== IMAX AUDITORIUM ==================== -->
-    <!-- Dark floor -->
     <a-plane position="0 0 -6" rotation="-90 0 0" width="28" height="22" color="#0a0a0a" material="roughness: 0.95"></a-plane>
 
-    <!-- Massive IMAX-style screen (very large to fill FOV) -->
     <a-video
       id="movieScreen"
       src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4"
@@ -96,21 +87,15 @@
       material="side: front; shader: flat"
     ></a-video>
 
-    <!-- Screen frame / black border -->
     <a-plane position="0 5.5 -14.2" width="21" height="12.25" color="#000"></a-plane>
 
-    <!-- Side walls of screen area -->
     <a-plane position="-14 5 -8" rotation="0 90 0" width="16" height="10" color="#050505"></a-plane>
     <a-plane position="14 5 -8" rotation="0 -90 0" width="16" height="10" color="#050505"></a-plane>
-
-    <!-- Back wall -->
     <a-plane position="0 5 4" rotation="0 180 0" width="28" height="10" color="#050505"></a-plane>
-
-    <!-- Ceiling -->
     <a-plane position="0 10 -6" rotation="90 0 0" width="28" height="22" color="#030303"></a-plane>
 
     <!-- ==================== STADIUM SEATING ==================== -->
-    <!-- Front row (lowest) -->
+    <!-- Front row -->
     <a-box position="-6 0.4 2" width="1.2" height="0.7" depth="1" color="#1a1a1a"></a-box>
     <a-box position="-6 1.0 2.4" width="1.2" height="0.9" depth="0.15" color="#111"></a-box>
     <a-box position="-2 0.4 2" width="1.2" height="0.7" depth="1" color="#1a1a1a"></a-box>
@@ -120,7 +105,7 @@
     <a-box position="6 0.4 2" width="1.2" height="0.7" depth="1" color="#1a1a1a"></a-box>
     <a-box position="6 1.0 2.4" width="1.2" height="0.9" depth="0.15" color="#111"></a-box>
 
-    <!-- Second row (raised) -->
+    <!-- Second row -->
     <a-box position="-6 0.9 0" width="1.2" height="0.7" depth="1" color="#222"></a-box>
     <a-box position="-6 1.5 0.4" width="1.2" height="0.9" depth="0.15" color="#111"></a-box>
     <a-box position="-2 0.9 0" width="1.2" height="0.7" depth="1" color="#222"></a-box>
@@ -129,10 +114,9 @@
     <a-box position="2 1.5 0.4" width="1.2" height="0.9" depth="0.15" color="#111"></a-box>
     <a-box position="6 0.9 0" width="1.2" height="0.7" depth="1" color="#222"></a-box>
     <a-box position="6 1.5 0.4" width="1.2" height="0.9" depth="0.15" color="#111"></a-box>
-    <!-- Platform under second row -->
     <a-box position="0 0.3 0" width="16" height="0.3" depth="2.5" color="#111"></a-box>
 
-    <!-- Third row (higher) -->
+    <!-- Third row -->
     <a-box position="-6 1.5 -2" width="1.2" height="0.7" depth="1" color="#2a2a2a"></a-box>
     <a-box position="-6 2.1 -1.6" width="1.2" height="0.9" depth="0.15" color="#111"></a-box>
     <a-box position="-2 1.5 -2" width="1.2" height="0.7" depth="1" color="#2a2a2a"></a-box>
@@ -141,10 +125,9 @@
     <a-box position="2 2.1 -1.6" width="1.2" height="0.9" depth="0.15" color="#111"></a-box>
     <a-box position="6 1.5 -2" width="1.2" height="0.7" depth="1" color="#2a2a2a"></a-box>
     <a-box position="6 2.1 -1.6" width="1.2" height="0.9" depth="0.15" color="#111"></a-box>
-    <!-- Platform under third row -->
     <a-box position="0 0.9 -2" width="16" height="0.4" depth="2.5" color="#0d0d0d"></a-box>
 
-    <!-- Back row (highest - best IMAX view) -->
+    <!-- Back row -->
     <a-box position="-6 2.2 -4.5" width="1.2" height="0.7" depth="1" color="#333"></a-box>
     <a-box position="-6 2.8 -4.1" width="1.2" height="0.9" depth="0.15" color="#111"></a-box>
     <a-box position="-2 2.2 -4.5" width="1.2" height="0.7" depth="1" color="#333"></a-box>
@@ -153,24 +136,29 @@
     <a-box position="2 2.8 -4.1" width="1.2" height="0.9" depth="0.15" color="#111"></a-box>
     <a-box position="6 2.2 -4.5" width="1.2" height="0.7" depth="1" color="#333"></a-box>
     <a-box position="6 2.8 -4.1" width="1.2" height="0.9" depth="0.15" color="#111"></a-box>
-    <!-- Platform under back row -->
     <a-box position="0 1.6 -4.5" width="16" height="0.5" depth="2.5" color="#0a0a0a"></a-box>
 
-    <!-- Subtle aisle lights -->
+    <!-- Aisle lights -->
     <a-sphere position="-8 0.2 1" radius="0.05" color="#2244aa" light="type: point; intensity: 0.15; distance: 3"></a-sphere>
     <a-sphere position="8 0.2 1" radius="0.05" color="#2244aa" light="type: point; intensity: 0.15; distance: 3"></a-sphere>
     <a-sphere position="-8 0.7 -1" radius="0.05" color="#2244aa" light="type: point; intensity: 0.15; distance: 3"></a-sphere>
     <a-sphere position="8 0.7 -1" radius="0.05" color="#2244aa" light="type: point; intensity: 0.15; distance: 3"></a-sphere>
 
-    <!-- ==================== CAMERA ==================== -->
-    <!-- Start in the lobby -->
-    <a-camera position="0 1.6 10" look-controls wasd-controls="acceleration: 12">
-      <a-cursor color="#ffffff" raycaster="far: 25"></a-cursor>
-    </a-camera>
+    <!-- ==================== PLAYER / CONTROLS ==================== -->
+    <!-- Cross-platform movement: VR joystick, PC WASD, Mobile touch -->
+    <a-entity id="rig" movement-controls="fly: false; speed: 0.15" position="0 0 10">
+      <a-entity id="camera" camera look-controls="pointerLockEnabled: true" position="0 1.6 0">
+        <a-cursor color="#ffffff" raycaster="far: 25"></a-cursor>
+      </a-entity>
+
+      <!-- VR Controllers (left and right) -->
+      <a-entity id="leftHand" hand-controls="hand: left; handModelStyle: lowPoly; color: #ffcccc"></a-entity>
+      <a-entity id="rightHand" hand-controls="hand: right; handModelStyle: lowPoly; color: #ffcccc"></a-entity>
+    </a-entity>
 
     <!-- Welcome text -->
     <a-text
-      value="Welcome to the IMAX Experience!\n\nGet tickets → grab snacks → enter the theater\nSit in the back rows for the best view"
+      value="Welcome to the IMAX Experience!\n\nPC: WASD to move, mouse to look\nMobile: Touch and drag to look, use on-screen controls\nVR: Use thumbstick to move\n\nGet tickets → grab snacks → enter the theater"
       position="0 2.8 13"
       rotation="0 180 0"
       align="center"
