@@ -2,21 +2,21 @@
 <html>
 <head>
   <meta charset="utf-8">
-  <title>VR Movie Theater</title>
-  <meta name="description" content="Full VR Movie Theater with Lobby, Ticket Booth, and Snacks">
+  <title>VR IMAX Theater</title>
+  <meta name="description" content="IMAX-style VR Movie Theater with Lobby, Ticket Booth, and Snacks">
   <script src="https://aframe.io/releases/1.6.0/aframe.min.js"></script>
   <style>
     body { margin: 0; }
   </style>
 </head>
 <body>
-  <a-scene background="color: #0a0a12" vr-mode-ui="enabled: true">
+  <a-scene background="color: #050508" vr-mode-ui="enabled: true">
 
     <!-- Lighting -->
-    <a-light type="ambient" color="#444" intensity="0.5"></a-light>
-    <a-light type="directional" color="#fff" intensity="0.5" position="2 6 4"></a-light>
-    <a-light type="point" color="#ffeeaa" intensity="1.0" position="0 3 8" distance="12"></a-light>
-    <a-light type="point" color="#ffcc88" intensity="0.7" position="0 3 -4" distance="15"></a-light>
+    <a-light type="ambient" color="#333" intensity="0.4"></a-light>
+    <a-light type="directional" color="#fff" intensity="0.4" position="2 6 4"></a-light>
+    <a-light type="point" color="#ffeeaa" intensity="0.9" position="0 3 8" distance="12"></a-light>
+    <a-light type="point" color="#ffcc88" intensity="0.5" position="0 4 -2" distance="20"></a-light>
 
     <!-- ==================== LOBBY ==================== -->
     <!-- Lobby floor -->
@@ -38,21 +38,19 @@
     <a-sphere position="0 5.8 10" radius="0.2" color="#ffffcc" light="type: point; intensity: 0.4; distance: 6"></a-sphere>
     <a-sphere position="5 5.8 10" radius="0.2" color="#ffffcc" light="type: point; intensity: 0.4; distance: 6"></a-sphere>
 
+    <!-- IMAX branding in lobby -->
+    <a-text value="IMAX" position="0 4.5 14.5" align="center" color="#ff3333" width="8"></a-text>
+    <a-text value="THE ULTIMATE MOVIE EXPERIENCE" position="0 3.8 14.5" align="center" color="#ffffff" width="10"></a-text>
+
     <!-- ==================== TICKET BOOTH ==================== -->
-    <!-- Ticket booth counter -->
     <a-box position="-6 1.1 11" width="4" height="1.2" depth="1.5" color="#5c4033"></a-box>
-    <!-- Glass window -->
     <a-plane position="-6 2.2 11.76" width="3.5" height="1.8" color="#aaddff" opacity="0.4" material="transparent: true; side: double"></a-plane>
-    <!-- Booth sign -->
     <a-text value="TICKETS" position="-6 3.2 11.8" align="center" color="#ffdd44" width="6"></a-text>
-    <!-- Ticket counter details -->
     <a-box position="-7.2 1.8 11.6" width="0.4" height="0.3" depth="0.3" color="#222"></a-box>
     <a-box position="-4.8 1.8 11.6" width="0.4" height="0.3" depth="0.3" color="#222"></a-box>
 
     <!-- ==================== CONCESSION STAND ==================== -->
-    <!-- Main concession counter -->
     <a-box position="6 1.0 11" width="6" height="1.0" depth="2" color="#4a3728"></a-box>
-    <!-- Counter top -->
     <a-box position="6 1.55 11" width="6.2" height="0.1" depth="2.2" color="#666"></a-box>
 
     <!-- Popcorn machine -->
@@ -60,15 +58,14 @@
     <a-cylinder position="4.5 2.9 10.8" radius="0.4" height="0.3" color="#ffcc00"></a-cylinder>
     <a-text value="POPCORN" position="4.5 3.2 11.3" align="center" color="#fff" width="3"></a-text>
 
-    <!-- Popcorn buckets on counter -->
+    <!-- Popcorn buckets -->
     <a-cylinder position="5.2 1.75 11.4" radius="0.25" height="0.4" color="#ffdd44"></a-cylinder>
     <a-cylinder position="5.8 1.75 11.4" radius="0.25" height="0.4" color="#ffdd44"></a-cylinder>
     <a-cylinder position="6.4 1.75 11.4" radius="0.25" height="0.4" color="#ffdd44"></a-cylinder>
 
-    <!-- Snacks display -->
+    <!-- Snacks -->
     <a-box position="7.2 2.0 10.8" width="1.5" height="1.0" depth="0.6" color="#2266aa"></a-box>
     <a-text value="SNACKS" position="7.2 2.6 11.2" align="center" color="#fff" width="2.5"></a-text>
-    <!-- Candy / snack boxes -->
     <a-box position="6.9 1.75 11.4" width="0.3" height="0.25" depth="0.2" color="#ff4444"></a-box>
     <a-box position="7.3 1.75 11.4" width="0.3" height="0.25" depth="0.2" color="#44ff44"></a-box>
     <a-box position="7.7 1.75 11.4" width="0.3" height="0.25" depth="0.2" color="#4444ff"></a-box>
@@ -77,94 +74,104 @@
     <a-cylinder position="8.5 1.75 11.4" radius="0.15" height="0.4" color="#cc0000"></a-cylinder>
     <a-cylinder position="8.9 1.75 11.4" radius="0.15" height="0.4" color="#0000cc"></a-cylinder>
 
-    <!-- Concession sign -->
     <a-text value="CONCESSIONS" position="6 3.3 12.1" align="center" color="#ffaa22" width="6"></a-text>
 
-    <!-- ==================== ENTRANCE TO THEATER ==================== -->
-    <!-- Doorway frame -->
-    <a-box position="-2.5 1.5 1.5" width="0.3" height="3" depth="0.3" color="#3a2a1a"></a-box>
-    <a-box position="2.5 1.5 1.5" width="0.3" height="3" depth="0.3" color="#3a2a1a"></a-box>
-    <a-box position="0 3.1 1.5" width="5.3" height="0.3" depth="0.3" color="#3a2a1a"></a-box>
-    <!-- Doorway text -->
-    <a-text value="THEATER" position="0 3.5 1.6" align="center" color="#ffdd44" width="4"></a-text>
+    <!-- ==================== ENTRANCE TO IMAX ==================== -->
+    <a-box position="-3 1.8 1.5" width="0.4" height="3.6" depth="0.4" color="#222"></a-box>
+    <a-box position="3 1.8 1.5" width="0.4" height="3.6" depth="0.4" color="#222"></a-box>
+    <a-box position="0 3.7 1.5" width="6.4" height="0.4" depth="0.4" color="#222"></a-box>
+    <a-text value="IMAX" position="0 4.2 1.7" align="center" color="#ff3333" width="5"></a-text>
 
-    <!-- ==================== AUDITORIUM ==================== -->
-    <!-- Auditorium floor -->
-    <a-plane position="0 0 -4" rotation="-90 0 0" width="18" height="14" color="#1a1a1a" material="roughness: 0.9"></a-plane>
+    <!-- ==================== IMAX AUDITORIUM ==================== -->
+    <!-- Dark floor -->
+    <a-plane position="0 0 -6" rotation="-90 0 0" width="28" height="22" color="#0a0a0a" material="roughness: 0.95"></a-plane>
 
-    <!-- Screen wall -->
-    <a-plane position="0 3.5 -10" width="14" height="8" color="#0a0a0a"></a-plane>
-
-    <!-- Big Movie Screen -->
+    <!-- Massive IMAX-style screen (very large to fill FOV) -->
     <a-video
       id="movieScreen"
       src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4"
-      width="12"
-      height="6.75"
-      position="0 3.8 -9.85"
+      width="20"
+      height="11.25"
+      position="0 5.5 -14"
       material="side: front; shader: flat"
     ></a-video>
 
-    <!-- Screen frame -->
-    <a-plane position="0 3.8 -10.1" width="12.6" height="7.35" color="#111"></a-plane>
+    <!-- Screen frame / black border -->
+    <a-plane position="0 5.5 -14.2" width="21" height="12.25" color="#000"></a-plane>
 
-    <!-- Curtains on sides of screen -->
-    <a-box position="-7.2 3.5 -9.7" width="1.5" height="7" depth="0.2" color="#8B0000"></a-box>
-    <a-box position="7.2 3.5 -9.7" width="1.5" height="7" depth="0.2" color="#8B0000"></a-box>
+    <!-- Side walls of screen area -->
+    <a-plane position="-14 5 -8" rotation="0 90 0" width="16" height="10" color="#050505"></a-plane>
+    <a-plane position="14 5 -8" rotation="0 -90 0" width="16" height="10" color="#050505"></a-plane>
 
-    <!-- Seats - multiple rows with backs -->
-    <!-- Back row -->
-    <a-box position="-4 0.35 -2" width="1.1" height="0.7" depth="0.9" color="#5c3317"></a-box>
-    <a-box position="-4 0.9 -1.6" width="1.1" height="0.8" depth="0.15" color="#4a2810"></a-box>
-    <a-box position="-1.5 0.35 -2" width="1.1" height="0.7" depth="0.9" color="#5c3317"></a-box>
-    <a-box position="-1.5 0.9 -1.6" width="1.1" height="0.8" depth="0.15" color="#4a2810"></a-box>
-    <a-box position="1.5 0.35 -2" width="1.1" height="0.7" depth="0.9" color="#5c3317"></a-box>
-    <a-box position="1.5 0.9 -1.6" width="1.1" height="0.8" depth="0.15" color="#4a2810"></a-box>
-    <a-box position="4 0.35 -2" width="1.1" height="0.7" depth="0.9" color="#5c3317"></a-box>
-    <a-box position="4 0.9 -1.6" width="1.1" height="0.8" depth="0.15" color="#4a2810"></a-box>
+    <!-- Back wall -->
+    <a-plane position="0 5 4" rotation="0 180 0" width="28" height="10" color="#050505"></a-plane>
 
-    <!-- Middle row -->
-    <a-box position="-4 0.35 0" width="1.1" height="0.7" depth="0.9" color="#6b3e1f"></a-box>
-    <a-box position="-4 0.9 0.4" width="1.1" height="0.8" depth="0.15" color="#5c3317"></a-box>
-    <a-box position="-1.5 0.35 0" width="1.1" height="0.7" depth="0.9" color="#6b3e1f"></a-box>
-    <a-box position="-1.5 0.9 0.4" width="1.1" height="0.8" depth="0.15" color="#5c3317"></a-box>
-    <a-box position="1.5 0.35 0" width="1.1" height="0.7" depth="0.9" color="#6b3e1f"></a-box>
-    <a-box position="1.5 0.9 0.4" width="1.1" height="0.8" depth="0.15" color="#5c3317"></a-box>
-    <a-box position="4 0.35 0" width="1.1" height="0.7" depth="0.9" color="#6b3e1f"></a-box>
-    <a-box position="4 0.9 0.4" width="1.1" height="0.8" depth="0.15" color="#5c3317"></a-box>
+    <!-- Ceiling -->
+    <a-plane position="0 10 -6" rotation="90 0 0" width="28" height="22" color="#030303"></a-plane>
 
-    <!-- Front row -->
-    <a-box position="-4 0.35 2" width="1.1" height="0.7" depth="0.9" color="#5c3317"></a-box>
-    <a-box position="-4 0.9 2.4" width="1.1" height="0.8" depth="0.15" color="#4a2810"></a-box>
-    <a-box position="-1.5 0.35 2" width="1.1" height="0.7" depth="0.9" color="#5c3317"></a-box>
-    <a-box position="-1.5 0.9 2.4" width="1.1" height="0.8" depth="0.15" color="#4a2810"></a-box>
-    <a-box position="1.5 0.35 2" width="1.1" height="0.7" depth="0.9" color="#5c3317"></a-box>
-    <a-box position="1.5 0.9 2.4" width="1.1" height="0.8" depth="0.15" color="#4a2810"></a-box>
-    <a-box position="4 0.35 2" width="1.1" height="0.7" depth="0.9" color="#5c3317"></a-box>
-    <a-box position="4 0.9 2.4" width="1.1" height="0.8" depth="0.15" color="#4a2810"></a-box>
+    <!-- ==================== STADIUM SEATING ==================== -->
+    <!-- Front row (lowest) -->
+    <a-box position="-6 0.4 2" width="1.2" height="0.7" depth="1" color="#1a1a1a"></a-box>
+    <a-box position="-6 1.0 2.4" width="1.2" height="0.9" depth="0.15" color="#111"></a-box>
+    <a-box position="-2 0.4 2" width="1.2" height="0.7" depth="1" color="#1a1a1a"></a-box>
+    <a-box position="-2 1.0 2.4" width="1.2" height="0.9" depth="0.15" color="#111"></a-box>
+    <a-box position="2 0.4 2" width="1.2" height="0.7" depth="1" color="#1a1a1a"></a-box>
+    <a-box position="2 1.0 2.4" width="1.2" height="0.9" depth="0.15" color="#111"></a-box>
+    <a-box position="6 0.4 2" width="1.2" height="0.7" depth="1" color="#1a1a1a"></a-box>
+    <a-box position="6 1.0 2.4" width="1.2" height="0.9" depth="0.15" color="#111"></a-box>
 
-    <!-- Auditorium side walls -->
-    <a-plane position="-9 3 -4" rotation="0 90 0" width="14" height="6" color="#151515"></a-plane>
-    <a-plane position="9 3 -4" rotation="0 -90 0" width="14" height="6" color="#151515"></a-plane>
+    <!-- Second row (raised) -->
+    <a-box position="-6 0.9 0" width="1.2" height="0.7" depth="1" color="#222"></a-box>
+    <a-box position="-6 1.5 0.4" width="1.2" height="0.9" depth="0.15" color="#111"></a-box>
+    <a-box position="-2 0.9 0" width="1.2" height="0.7" depth="1" color="#222"></a-box>
+    <a-box position="-2 1.5 0.4" width="1.2" height="0.9" depth="0.15" color="#111"></a-box>
+    <a-box position="2 0.9 0" width="1.2" height="0.7" depth="1" color="#222"></a-box>
+    <a-box position="2 1.5 0.4" width="1.2" height="0.9" depth="0.15" color="#111"></a-box>
+    <a-box position="6 0.9 0" width="1.2" height="0.7" depth="1" color="#222"></a-box>
+    <a-box position="6 1.5 0.4" width="1.2" height="0.9" depth="0.15" color="#111"></a-box>
+    <!-- Platform under second row -->
+    <a-box position="0 0.3 0" width="16" height="0.3" depth="2.5" color="#111"></a-box>
 
-    <!-- Auditorium ceiling lights -->
-    <a-sphere position="-4 5.5 -2" radius="0.12" color="#ffeeaa" light="type: point; intensity: 0.25; distance: 5"></a-sphere>
-    <a-sphere position="0 5.5 -2" radius="0.12" color="#ffeeaa" light="type: point; intensity: 0.25; distance: 5"></a-sphere>
-    <a-sphere position="4 5.5 -2" radius="0.12" color="#ffeeaa" light="type: point; intensity: 0.25; distance: 5"></a-sphere>
-    <a-sphere position="-4 5.5 1" radius="0.12" color="#ffeeaa" light="type: point; intensity: 0.25; distance: 5"></a-sphere>
-    <a-sphere position="0 5.5 1" radius="0.12" color="#ffeeaa" light="type: point; intensity: 0.25; distance: 5"></a-sphere>
-    <a-sphere position="4 5.5 1" radius="0.12" color="#ffeeaa" light="type: point; intensity: 0.25; distance: 5"></a-sphere>
+    <!-- Third row (higher) -->
+    <a-box position="-6 1.5 -2" width="1.2" height="0.7" depth="1" color="#2a2a2a"></a-box>
+    <a-box position="-6 2.1 -1.6" width="1.2" height="0.9" depth="0.15" color="#111"></a-box>
+    <a-box position="-2 1.5 -2" width="1.2" height="0.7" depth="1" color="#2a2a2a"></a-box>
+    <a-box position="-2 2.1 -1.6" width="1.2" height="0.9" depth="0.15" color="#111"></a-box>
+    <a-box position="2 1.5 -2" width="1.2" height="0.7" depth="1" color="#2a2a2a"></a-box>
+    <a-box position="2 2.1 -1.6" width="1.2" height="0.9" depth="0.15" color="#111"></a-box>
+    <a-box position="6 1.5 -2" width="1.2" height="0.7" depth="1" color="#2a2a2a"></a-box>
+    <a-box position="6 2.1 -1.6" width="1.2" height="0.9" depth="0.15" color="#111"></a-box>
+    <!-- Platform under third row -->
+    <a-box position="0 0.9 -2" width="16" height="0.4" depth="2.5" color="#0d0d0d"></a-box>
+
+    <!-- Back row (highest - best IMAX view) -->
+    <a-box position="-6 2.2 -4.5" width="1.2" height="0.7" depth="1" color="#333"></a-box>
+    <a-box position="-6 2.8 -4.1" width="1.2" height="0.9" depth="0.15" color="#111"></a-box>
+    <a-box position="-2 2.2 -4.5" width="1.2" height="0.7" depth="1" color="#333"></a-box>
+    <a-box position="-2 2.8 -4.1" width="1.2" height="0.9" depth="0.15" color="#111"></a-box>
+    <a-box position="2 2.2 -4.5" width="1.2" height="0.7" depth="1" color="#333"></a-box>
+    <a-box position="2 2.8 -4.1" width="1.2" height="0.9" depth="0.15" color="#111"></a-box>
+    <a-box position="6 2.2 -4.5" width="1.2" height="0.7" depth="1" color="#333"></a-box>
+    <a-box position="6 2.8 -4.1" width="1.2" height="0.9" depth="0.15" color="#111"></a-box>
+    <!-- Platform under back row -->
+    <a-box position="0 1.6 -4.5" width="16" height="0.5" depth="2.5" color="#0a0a0a"></a-box>
+
+    <!-- Subtle aisle lights -->
+    <a-sphere position="-8 0.2 1" radius="0.05" color="#2244aa" light="type: point; intensity: 0.15; distance: 3"></a-sphere>
+    <a-sphere position="8 0.2 1" radius="0.05" color="#2244aa" light="type: point; intensity: 0.15; distance: 3"></a-sphere>
+    <a-sphere position="-8 0.7 -1" radius="0.05" color="#2244aa" light="type: point; intensity: 0.15; distance: 3"></a-sphere>
+    <a-sphere position="8 0.7 -1" radius="0.05" color="#2244aa" light="type: point; intensity: 0.15; distance: 3"></a-sphere>
 
     <!-- ==================== CAMERA ==================== -->
-    <!-- Start in the lobby near the ticket booth -->
+    <!-- Start in the lobby -->
     <a-camera position="0 1.6 10" look-controls wasd-controls="acceleration: 12">
-      <a-cursor color="#ffffff" raycaster="far: 20"></a-cursor>
+      <a-cursor color="#ffffff" raycaster="far: 25"></a-cursor>
     </a-camera>
 
-    <!-- Welcome text in lobby -->
+    <!-- Welcome text -->
     <a-text
-      value="Welcome to the VR Movie Theater!\n\nGet your tickets → then grab some snacks!\nWalk through the doorway to the theater."
-      position="0 3.5 13"
+      value="Welcome to the IMAX Experience!\n\nGet tickets → grab snacks → enter the theater\nSit in the back rows for the best view"
+      position="0 2.8 13"
       rotation="0 180 0"
       align="center"
       color="#ffffff"
