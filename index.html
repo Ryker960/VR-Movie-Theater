@@ -153,12 +153,12 @@
     <a-sphere position="8 0.7 -1" radius="0.05" color="#2244aa" light="type: point; intensity: 0.15; distance: 3"></a-sphere>
 
     <!-- ==================== PLAYER / CONTROLS ==================== -->
-    <!-- Player starts slightly above the floor so physics can settle -->
+    <!-- Kinematic body so movement-controls and physics don't fight -->
     <a-entity id="rig" 
-              movement-controls="fly: false; speed: 0.15" 
-              position="0 1 10"
-              dynamic-body="mass: 5; shape: box; linearDamping: 0.9; angularDamping: 0.9; halfExtents: 0.4 0.8 0.4"
-              jump-ability="maxJumps: 1; jumpVelocity: 5">
+              movement-controls="fly: false; speed: 0.15; constrainToNavMesh: false" 
+              position="0 0 10"
+              kinematic-body="enableSlopes: false"
+              jump-ability>
       <a-entity id="camera" camera look-controls="pointerLockEnabled: true" position="0 1.6 0">
         <a-cursor color="#ffffff" raycaster="far: 25"></a-cursor>
       </a-entity>
@@ -181,42 +181,54 @@
   </a-scene>
 
   <script>
-    // Simple jump ability component
+    // Simple jump for kinematic body
     AFRAME.registerComponent('jump-ability', {
-      schema: {
-        maxJumps: {type: 'number', default: 1},
-        jumpVelocity: {type: 'number', default: 5}
-      },
       init: function () {
-        this.jumps = 0;
-        this.isGrounded = true;
-        
-        // Keyboard jump (Space)
+        this.isJumping = false;
+        this.jumpVelocity = 0;
+        this.gravity = -15;
+        this.groundY = 0;
+
         this.onKeyDown = (e) => {
-          if (e.code === 'Space') this.tryJump();
+          if (e.code === 'Space' && !this.isJumping) {
+            this.isJumping = true;
+            this.jumpVelocity = 7;
+          }
         };
         window.addEventListener('keydown', this.onKeyDown);
 
-        // VR controller jump (A button on right, X on left)
-        this.el.sceneEl.addEventListener('abuttondown', () => this.tryJump());
-        this.el.sceneEl.addEventListener('xbuttondown', () => this.tryJump());
-      },
-      tryJump: function () {
-        if (this.isGrounded || this.jumps < this.data.maxJumps) {
-          const body = this.el.body;
-          if (body) {
-            body.velocity.set(body.velocity.x, this.data.jumpVelocity, body.velocity.z);
-            this.jumps++;
-            this.isGrounded = false;
+        this.el.sceneEl.addEventListener('abuttondown', () => {
+          if (!this.isJumping) {
+            this.isJumping = true;
+            this.jumpVelocity = 7;
           }
-        }
+        });
+        this.el.sceneEl.addEventListener('xbuttondown', () => {
+          if (!this.isJumping) {
+            this.isJumping = true;
+            this.jumpVelocity = 7;
+          }
+        });
       },
-      tick: function () {
-        // Simple ground check - player is grounded when near floor height
+      tick: function (time, delta) {
+        if (!delta) return;
+        const dt = delta / 1000;
         const pos = this.el.object3D.position;
-        if (pos.y <= 1.1) {
-          this.isGrounded = true;
-          this.jumps = 0;
+
+        if (this.isJumping) {
+          this.jumpVelocity += this.gravity * dt;
+          pos.y += this.jumpVelocity * dt;
+
+          if (pos.y <= this.groundY) {
+            pos.y = this.groundY;
+            this.isJumping = false;
+            this.jumpVelocity = 0;
+          }
+        } else {
+          // Keep player on the ground
+          if (pos.y < this.groundY) {
+            pos.y = this.groundY;
+          }
         }
       },
       remove: function () {
