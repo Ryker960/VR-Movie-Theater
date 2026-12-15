@@ -4,7 +4,7 @@ An immersive IMAX-style virtual reality movie theater built with [A-Frame](https
 
 Explore the lobby, get tickets at the booth, grab popcorn and snacks at the concession stand, then enter the massive IMAX auditorium. The screen is huge and fills your view, with stadium seating that rises toward the back for the best seats.
 
-Works in a browser and supports VR headsets via WebXR.
+**Works on VR headsets, mobile phones, and PC.**
 
 ## What's Included
 
@@ -17,11 +17,29 @@ Works in a browser and supports VR headsets via WebXR.
   - Dark immersive environment
 - Sample movie: *Big Buck Bunny*
 
+## Controls
+
+### PC
+- **WASD** or arrow keys to move
+- **Mouse** to look around
+- Click to lock pointer for smoother looking
+
+### Mobile
+- Touch and drag to look around
+- On-screen movement controls (or use device tilt if supported)
+- Works in mobile browsers (Chrome recommended)
+
+### VR Headset
+- **Thumbstick / joystick** on your controller to move
+- Look around by turning your head
+- Click the **Enter VR** button to enter immersive mode
+- Works with Quest, PC VR, and other WebXR-compatible headsets
+
 ## How to Use
 
 1. Open `index.html` in a modern browser (Chrome or Firefox recommended).
-2. Click the **Enter VR** button (bottom right) to enter VR mode if you have a headset.
-3. Use WASD keys or your VR controller joystick to walk around.
+2. On VR: Click the **Enter VR** button (bottom right).
+3. On mobile/PC: Just start moving around.
 4. Start in the lobby — check out the ticket booth and concessions, then walk through the IMAX doorway.
 5. Sit in the **back rows** for the best immersive view of the giant screen.
 
@@ -44,4 +62,4 @@ Works in a browser and supports VR headsets via WebXR.
 - For the best VR experience, use a headset that supports WebXR.
 - Keep videos reasonable in size and resolution for smoother playback.
 
-Enjoy the ultimate movie experience!
+Enjoy the ultimate movie experience on any device!
