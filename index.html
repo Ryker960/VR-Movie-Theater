@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>VR Movie Theater</title>
+  <meta name="description" content="Simple VR Movie Theater">
+  <script src="https://aframe.io/releases/1.6.0/aframe.min.js"></script>
+  <style>
+    body { margin: 0; }
+  </style>
+</head>
+<body>
+  <a-scene background="color: #111" vr-mode-ui="enabled: true">
+
+    <!-- Lighting -->
+    <a-light type="ambient" color="#333" intensity="0.4"></a-light>
+    <a-light type="directional" color="#fff" intensity="0.6" position="-2 4 1"></a-light>
+    <a-light type="point" color="#ffddaa" intensity="0.8" position="0 3 2" distance="10"></a-light>
+
+    <!-- Theater floor -->
+    <a-plane position="0 0 -4" rotation="-90 0 0" width="20" height="16" color="#222"></a-plane>
+
+    <!-- Screen wall -->
+    <a-plane position="0 3 -10" width="14" height="8" color="#111"></a-plane>
+
+    <!-- Big Movie Screen -->
+    <a-video
+      id="movieScreen"
+      src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4"
+      width="12"
+      height="6.75"
+      position="0 3.5 -9.9"
+      material="side: front; shader: flat"
+    ></a-video>
+
+    <!-- Screen frame -->
+    <a-plane position="0 3.5 -10.05" width="12.4" height="7.15" color="#000"></a-plane>
+
+    <!-- Seats (simple rows) -->
+    <!-- Row 1 -->
+    <a-box position="-3 0.4 -3" width="1.2" height="0.8" depth="1" color="#8B4513"></a-box>
+    <a-box position="0 0.4 -3" width="1.2" height="0.8" depth="1" color="#8B4513"></a-box>
+    <a-box position="3 0.4 -3" width="1.2" height="0.8" depth="1" color="#8B4513"></a-box>
+
+    <!-- Row 2 -->
+    <a-box position="-3 0.4 -1" width="1.2" height="0.8" depth="1" color="#A0522D"></a-box>
+    <a-box position="0 0.4 -1" width="1.2" height="0.8" depth="1" color="#A0522D"></a-box>
+    <a-box position="3 0.4 -1" width="1.2" height="0.8" depth="1" color="#A0522D"></a-box>
+
+    <!-- Row 3 (front) -->
+    <a-box position="-3 0.4 1" width="1.2" height="0.8" depth="1" color="#8B4513"></a-box>
+    <a-box position="0 0.4 1" width="1.2" height="0.8" depth="1" color="#8B4513"></a-box>
+    <a-box position="3 0.4 1" width="1.2" height="0.8" depth="1" color="#8B4513"></a-box>
+
+    <!-- Ceiling lights -->
+    <a-sphere position="-4 5.5 -4" radius="0.15" color="#ffeeaa" light="type: point; intensity: 0.3; distance: 5"></a-sphere>
+    <a-sphere position="0 5.5 -4" radius="0.15" color="#ffeeaa" light="type: point; intensity: 0.3; distance: 5"></a-sphere>
+    <a-sphere position="4 5.5 -4" radius="0.15" color="#ffeeaa" light="type: point; intensity: 0.3; distance: 5"></a-sphere>
+
+    <!-- Side walls -->
+    <a-plane position="-10 2.5 -4" rotation="0 90 0" width="16" height="5" color="#1a1a1a"></a-plane>
+    <a-plane position="10 2.5 -4" rotation="0 -90 0" width="16" height="5" color="#1a1a1a"></a-plane>
+
+    <!-- Back wall -->
+    <a-plane position="0 2.5 4" rotation="0 180 0" width="20" height="5" color="#1a1a1a"></a-plane>
+
+    <!-- Camera / Player (starts sitting in the middle of row 2) -->
+    <a-camera position="0 1.2 -1" look-controls wasd-controls="acceleration: 10">
+      <a-cursor color="#fff"></a-cursor>
+    </a-camera>
+
+    <!-- Simple text instructions -->
+    <a-text
+      value="Welcome to the VR Movie Theater!\n\nClick Enter VR to watch in your headset.\nMove with WASD or the joystick."
+      position="0 2.5 3.5"
+      rotation="0 180 0"
+      align="center"
+      color="#fff"
+      width="8"
+    ></a-text>
+
+  </a-scene>
+
+  <script>
+    // Optional: click to play video (some browsers require user interaction)
+    document.querySelector('#movieScreen').addEventListener('click', function () {
+      const video = document.querySelector('#movieScreen');
+      if (video.components.material && video.components.material.material.map) {
+        // Try to play
+        const el = video.components['a-video'] || video;
+      }
+    });
+  </script>
+</body>
+</html>
