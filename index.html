@@ -47,29 +47,27 @@
     <a-box position="-6 1.1 11" width="4" height="1.2" depth="1.5" color="#5c4033" class="solid"></a-box>
     <a-plane position="-6 2.2 11.76" width="3.5" height="1.8" color="#aaddff" opacity="0.4" material="transparent: true; side: double"></a-plane>
     <a-text value="TICKETS" position="-6 3.2 11.8" align="center" color="#ffdd44" width="6"></a-text>
-    <a-box position="-7.2 1.8 11.6" width="0.4" height="0.3" depth="0.3" color="#222" class="solid"></a-box>
-    <a-box position="-4.8 1.8 11.6" width="0.4" height="0.3" depth="0.3" color="#222" class="solid"></a-box>
 
     <!-- ==================== CONCESSION STAND (solid) ==================== -->
     <a-box position="6 1.0 11" width="6" height="1.0" depth="2" color="#4a3728" class="solid"></a-box>
     <a-box position="6 1.55 11" width="6.2" height="0.1" depth="2.2" color="#666" class="solid"></a-box>
 
     <a-box position="4.5 2.2 10.8" width="1.2" height="1.4" depth="0.8" color="#cc3333" class="solid"></a-box>
-    <a-cylinder position="4.5 2.9 10.8" radius="0.4" height="0.3" color="#ffcc00" class="solid"></a-cylinder>
+    <a-cylinder position="4.5 2.9 10.8" radius="0.4" height="0.3" color="#ffcc00"></a-cylinder>
     <a-text value="POPCORN" position="4.5 3.2 11.3" align="center" color="#fff" width="3"></a-text>
 
-    <a-cylinder position="5.2 1.75 11.4" radius="0.25" height="0.4" color="#ffdd44" class="solid"></a-cylinder>
-    <a-cylinder position="5.8 1.75 11.4" radius="0.25" height="0.4" color="#ffdd44" class="solid"></a-cylinder>
-    <a-cylinder position="6.4 1.75 11.4" radius="0.25" height="0.4" color="#ffdd44" class="solid"></a-cylinder>
+    <a-cylinder position="5.2 1.75 11.4" radius="0.25" height="0.4" color="#ffdd44"></a-cylinder>
+    <a-cylinder position="5.8 1.75 11.4" radius="0.25" height="0.4" color="#ffdd44"></a-cylinder>
+    <a-cylinder position="6.4 1.75 11.4" radius="0.25" height="0.4" color="#ffdd44"></a-cylinder>
 
     <a-box position="7.2 2.0 10.8" width="1.5" height="1.0" depth="0.6" color="#2266aa" class="solid"></a-box>
     <a-text value="SNACKS" position="7.2 2.6 11.2" align="center" color="#fff" width="2.5"></a-text>
-    <a-box position="6.9 1.75 11.4" width="0.3" height="0.25" depth="0.2" color="#ff4444" class="solid"></a-box>
-    <a-box position="7.3 1.75 11.4" width="0.3" height="0.25" depth="0.2" color="#44ff44" class="solid"></a-box>
-    <a-box position="7.7 1.75 11.4" width="0.3" height="0.25" depth="0.2" color="#4444ff" class="solid"></a-box>
+    <a-box position="6.9 1.75 11.4" width="0.3" height="0.25" depth="0.2" color="#ff4444"></a-box>
+    <a-box position="7.3 1.75 11.4" width="0.3" height="0.25" depth="0.2" color="#44ff44"></a-box>
+    <a-box position="7.7 1.75 11.4" width="0.3" height="0.25" depth="0.2" color="#4444ff"></a-box>
 
-    <a-cylinder position="8.5 1.75 11.4" radius="0.15" height="0.4" color="#cc0000" class="solid"></a-cylinder>
-    <a-cylinder position="8.9 1.75 11.4" radius="0.15" height="0.4" color="#0000cc" class="solid"></a-cylinder>
+    <a-cylinder position="8.5 1.75 11.4" radius="0.15" height="0.4" color="#cc0000"></a-cylinder>
+    <a-cylinder position="8.9 1.75 11.4" radius="0.15" height="0.4" color="#0000cc"></a-cylinder>
 
     <a-text value="CONCESSIONS" position="6 3.3 12.1" align="center" color="#ffaa22" width="6"></a-text>
 
@@ -96,49 +94,50 @@
     <a-box position="0 5 4.5" width="30" height="10" depth="0.5" color="#050505" class="solid"></a-box>
     <a-plane position="0 10 -6" rotation="90 0 0" width="28" height="22" color="#030303"></a-plane>
 
-    <!-- ==================== STADIUM SEATING (all solid) ==================== -->
+    <!-- ==================== STADIUM SEATING ==================== -->
+    <!-- Chairs face the screen (backrest is behind the seat, higher Z) -->
     <!-- Front row -->
-    <a-box position="-6 0.4 2" width="1.2" height="0.7" depth="1" color="#1a1a1a" class="solid"></a-box>
-    <a-box position="-6 1.0 2.4" width="1.2" height="0.9" depth="0.15" color="#111" class="solid"></a-box>
-    <a-box position="-2 0.4 2" width="1.2" height="0.7" depth="1" color="#1a1a1a" class="solid"></a-box>
-    <a-box position="-2 1.0 2.4" width="1.2" height="0.9" depth="0.15" color="#111" class="solid"></a-box>
-    <a-box position="2 0.4 2" width="1.2" height="0.7" depth="1" color="#1a1a1a" class="solid"></a-box>
-    <a-box position="2 1.0 2.4" width="1.2" height="0.9" depth="0.15" color="#111" class="solid"></a-box>
-    <a-box position="6 0.4 2" width="1.2" height="0.7" depth="1" color="#1a1a1a" class="solid"></a-box>
-    <a-box position="6 1.0 2.4" width="1.2" height="0.9" depth="0.15" color="#111" class="solid"></a-box>
+    <a-box position="-6 0.35 1.8" width="1.0" height="0.5" depth="0.7" color="#1a1a1a" class="chair" data-sit-y="0.6"></a-box>
+    <a-box position="-6 0.85 2.2" width="1.0" height="0.8" depth="0.12" color="#111" class="solid"></a-box>
+    <a-box position="-2 0.35 1.8" width="1.0" height="0.5" depth="0.7" color="#1a1a1a" class="chair" data-sit-y="0.6"></a-box>
+    <a-box position="-2 0.85 2.2" width="1.0" height="0.8" depth="0.12" color="#111" class="solid"></a-box>
+    <a-box position="2 0.35 1.8" width="1.0" height="0.5" depth="0.7" color="#1a1a1a" class="chair" data-sit-y="0.6"></a-box>
+    <a-box position="2 0.85 2.2" width="1.0" height="0.8" depth="0.12" color="#111" class="solid"></a-box>
+    <a-box position="6 0.35 1.8" width="1.0" height="0.5" depth="0.7" color="#1a1a1a" class="chair" data-sit-y="0.6"></a-box>
+    <a-box position="6 0.85 2.2" width="1.0" height="0.8" depth="0.12" color="#111" class="solid"></a-box>
 
     <!-- Second row -->
-    <a-box position="-6 0.9 0" width="1.2" height="0.7" depth="1" color="#222" class="solid"></a-box>
-    <a-box position="-6 1.5 0.4" width="1.2" height="0.9" depth="0.15" color="#111" class="solid"></a-box>
-    <a-box position="-2 0.9 0" width="1.2" height="0.7" depth="1" color="#222" class="solid"></a-box>
-    <a-box position="-2 1.5 0.4" width="1.2" height="0.9" depth="0.15" color="#111" class="solid"></a-box>
-    <a-box position="2 0.9 0" width="1.2" height="0.7" depth="1" color="#222" class="solid"></a-box>
-    <a-box position="2 1.5 0.4" width="1.2" height="0.9" depth="0.15" color="#111" class="solid"></a-box>
-    <a-box position="6 0.9 0" width="1.2" height="0.7" depth="1" color="#222" class="solid"></a-box>
-    <a-box position="6 1.5 0.4" width="1.2" height="0.9" depth="0.15" color="#111" class="solid"></a-box>
-    <a-box position="0 0.3 0" width="16" height="0.3" depth="2.5" color="#111" class="solid"></a-box>
+    <a-box position="-6 0.85 -0.2" width="1.0" height="0.5" depth="0.7" color="#222" class="chair" data-sit-y="1.1"></a-box>
+    <a-box position="-6 1.35 0.2" width="1.0" height="0.8" depth="0.12" color="#111" class="solid"></a-box>
+    <a-box position="-2 0.85 -0.2" width="1.0" height="0.5" depth="0.7" color="#222" class="chair" data-sit-y="1.1"></a-box>
+    <a-box position="-2 1.35 0.2" width="1.0" height="0.8" depth="0.12" color="#111" class="solid"></a-box>
+    <a-box position="2 0.85 -0.2" width="1.0" height="0.5" depth="0.7" color="#222" class="chair" data-sit-y="1.1"></a-box>
+    <a-box position="2 1.35 0.2" width="1.0" height="0.8" depth="0.12" color="#111" class="solid"></a-box>
+    <a-box position="6 0.85 -0.2" width="1.0" height="0.5" depth="0.7" color="#222" class="chair" data-sit-y="1.1"></a-box>
+    <a-box position="6 1.35 0.2" width="1.0" height="0.8" depth="0.12" color="#111" class="solid"></a-box>
+    <a-box position="0 0.25 0" width="16" height="0.25" depth="2.2" color="#111"></a-box>
 
     <!-- Third row -->
-    <a-box position="-6 1.5 -2" width="1.2" height="0.7" depth="1" color="#2a2a2a" class="solid"></a-box>
-    <a-box position="-6 2.1 -1.6" width="1.2" height="0.9" depth="0.15" color="#111" class="solid"></a-box>
-    <a-box position="-2 1.5 -2" width="1.2" height="0.7" depth="1" color="#2a2a2a" class="solid"></a-box>
-    <a-box position="-2 2.1 -1.6" width="1.2" height="0.9" depth="0.15" color="#111" class="solid"></a-box>
-    <a-box position="2 1.5 -2" width="1.2" height="0.7" depth="1" color="#2a2a2a" class="solid"></a-box>
-    <a-box position="2 2.1 -1.6" width="1.2" height="0.9" depth="0.15" color="#111" class="solid"></a-box>
-    <a-box position="6 1.5 -2" width="1.2" height="0.7" depth="1" color="#2a2a2a" class="solid"></a-box>
-    <a-box position="6 2.1 -1.6" width="1.2" height="0.9" depth="0.15" color="#111" class="solid"></a-box>
-    <a-box position="0 0.9 -2" width="16" height="0.4" depth="2.5" color="#0d0d0d" class="solid"></a-box>
+    <a-box position="-6 1.45 -2.2" width="1.0" height="0.5" depth="0.7" color="#2a2a2a" class="chair" data-sit-y="1.7"></a-box>
+    <a-box position="-6 1.95 -1.8" width="1.0" height="0.8" depth="0.12" color="#111" class="solid"></a-box>
+    <a-box position="-2 1.45 -2.2" width="1.0" height="0.5" depth="0.7" color="#2a2a2a" class="chair" data-sit-y="1.7"></a-box>
+    <a-box position="-2 1.95 -1.8" width="1.0" height="0.8" depth="0.12" color="#111" class="solid"></a-box>
+    <a-box position="2 1.45 -2.2" width="1.0" height="0.5" depth="0.7" color="#2a2a2a" class="chair" data-sit-y="1.7"></a-box>
+    <a-box position="2 1.95 -1.8" width="1.0" height="0.8" depth="0.12" color="#111" class="solid"></a-box>
+    <a-box position="6 1.45 -2.2" width="1.0" height="0.5" depth="0.7" color="#2a2a2a" class="chair" data-sit-y="1.7"></a-box>
+    <a-box position="6 1.95 -1.8" width="1.0" height="0.8" depth="0.12" color="#111" class="solid"></a-box>
+    <a-box position="0 0.85 -2" width="16" height="0.3" depth="2.2" color="#0d0d0d"></a-box>
 
     <!-- Back row -->
-    <a-box position="-6 2.2 -4.5" width="1.2" height="0.7" depth="1" color="#333" class="solid"></a-box>
-    <a-box position="-6 2.8 -4.1" width="1.2" height="0.9" depth="0.15" color="#111" class="solid"></a-box>
-    <a-box position="-2 2.2 -4.5" width="1.2" height="0.7" depth="1" color="#333" class="solid"></a-box>
-    <a-box position="-2 2.8 -4.1" width="1.2" height="0.9" depth="0.15" color="#111" class="solid"></a-box>
-    <a-box position="2 2.2 -4.5" width="1.2" height="0.7" depth="1" color="#333" class="solid"></a-box>
-    <a-box position="2 2.8 -4.1" width="1.2" height="0.9" depth="0.15" color="#111" class="solid"></a-box>
-    <a-box position="6 2.2 -4.5" width="1.2" height="0.7" depth="1" color="#333" class="solid"></a-box>
-    <a-box position="6 2.8 -4.1" width="1.2" height="0.9" depth="0.15" color="#111" class="solid"></a-box>
-    <a-box position="0 1.6 -4.5" width="16" height="0.5" depth="2.5" color="#0a0a0a" class="solid"></a-box>
+    <a-box position="-6 2.15 -4.7" width="1.0" height="0.5" depth="0.7" color="#333" class="chair" data-sit-y="2.4"></a-box>
+    <a-box position="-6 2.65 -4.3" width="1.0" height="0.8" depth="0.12" color="#111" class="solid"></a-box>
+    <a-box position="-2 2.15 -4.7" width="1.0" height="0.5" depth="0.7" color="#333" class="chair" data-sit-y="2.4"></a-box>
+    <a-box position="-2 2.65 -4.3" width="1.0" height="0.8" depth="0.12" color="#111" class="solid"></a-box>
+    <a-box position="2 2.15 -4.7" width="1.0" height="0.5" depth="0.7" color="#333" class="chair" data-sit-y="2.4"></a-box>
+    <a-box position="2 2.65 -4.3" width="1.0" height="0.8" depth="0.12" color="#111" class="solid"></a-box>
+    <a-box position="6 2.15 -4.7" width="1.0" height="0.5" depth="0.7" color="#333" class="chair" data-sit-y="2.4"></a-box>
+    <a-box position="6 2.65 -4.3" width="1.0" height="0.8" depth="0.12" color="#111" class="solid"></a-box>
+    <a-box position="0 1.55 -4.5" width="16" height="0.4" depth="2.2" color="#0a0a0a"></a-box>
 
     <!-- Aisle lights -->
     <a-sphere position="-8 0.2 1" radius="0.05" color="#2244aa" light="type: point; intensity: 0.15; distance: 3"></a-sphere>
@@ -151,7 +150,8 @@
               movement-controls="fly: false; speed: 0.15" 
               position="0 0 10"
               simple-collision
-              jump-ability>
+              jump-ability
+              sit-ability>
       <a-entity id="camera" camera look-controls="pointerLockEnabled: true" position="0 1.6 0">
         <a-cursor color="#ffffff" raycaster="far: 25"></a-cursor>
       </a-entity>
@@ -163,7 +163,7 @@
 
     <!-- Welcome text -->
     <a-text
-      value="Welcome to the IMAX Experience!\n\nPC: WASD to move, Space to jump, mouse to look\nMobile: Touch controls\nVR: Thumbstick to move, A/X button to jump\n\nYou can't walk through seats or counters!"
+      value="Welcome to the IMAX Experience!\n\nPC: WASD to move, Space to jump, E to sit\nMobile: Touch controls\nVR: Thumbstick to move, A/X to jump, B/Y to sit\n\nWalk up to a chair and press E to sit!"
       position="0 2.8 13"
       rotation="0 180 0"
       align="center"
@@ -174,13 +174,12 @@
   </a-scene>
 
   <script>
-    // Simple reliable collision system
+    // Smaller, more accurate collision
     AFRAME.registerComponent('simple-collision', {
       init: function () {
         this.solids = [];
         this.lastPos = new THREE.Vector3();
         
-        // Collect all solid objects after scene loads
         setTimeout(() => {
           this.solids = Array.from(document.querySelectorAll('.solid'));
           this.lastPos.copy(this.el.object3D.position);
@@ -188,41 +187,37 @@
       },
       tick: function () {
         if (this.solids.length === 0) return;
+        if (this.el.components['sit-ability'] && this.el.components['sit-ability'].isSitting) return;
 
         const pos = this.el.object3D.position;
-        const playerRadius = 0.4;
+        const playerRadius = 0.25; // Smaller so you can get closer and stand on chairs
 
         for (const solid of this.solids) {
           const obj = solid.object3D;
           if (!obj) continue;
 
-          // Get world position and approximate size
           const solidPos = new THREE.Vector3();
           obj.getWorldPosition(solidPos);
 
-          // Approximate bounding box from geometry or default
-          let halfWidth = 1;
-          let halfDepth = 1;
+          let halfWidth = 0.5;
+          let halfDepth = 0.5;
           
           if (solid.components.geometry) {
             const geom = solid.components.geometry.data;
-            halfWidth = (geom.width || geom.radius * 2 || 1) / 2;
-            halfDepth = (geom.depth || geom.radius * 2 || 1) / 2;
+            halfWidth = (geom.width || geom.radius * 2 || 0.5) / 2;
+            halfDepth = (geom.depth || geom.radius * 2 || 0.5) / 2;
           }
 
-          // Simple AABB check in XZ plane
           const dx = Math.abs(pos.x - solidPos.x);
           const dz = Math.abs(pos.z - solidPos.z);
 
           if (dx < halfWidth + playerRadius && dz < halfDepth + playerRadius) {
-            // Collision! Push player back to last safe position
             pos.x = this.lastPos.x;
             pos.z = this.lastPos.z;
             break;
           }
         }
 
-        // Update last safe position if no collision this frame
         this.lastPos.copy(pos);
       }
     });
@@ -236,7 +231,7 @@
         this.groundY = 0;
 
         this.onKeyDown = (e) => {
-          if (e.code === 'Space' && !this.isJumping) {
+          if (e.code === 'Space' && !this.isJumping && !(this.el.components['sit-ability'] && this.el.components['sit-ability'].isSitting)) {
             this.isJumping = true;
             this.jumpVelocity = 7;
           }
@@ -244,13 +239,13 @@
         window.addEventListener('keydown', this.onKeyDown);
 
         this.el.sceneEl.addEventListener('abuttondown', () => {
-          if (!this.isJumping) {
+          if (!this.isJumping && !(this.el.components['sit-ability'] && this.el.components['sit-ability'].isSitting)) {
             this.isJumping = true;
             this.jumpVelocity = 7;
           }
         });
         this.el.sceneEl.addEventListener('xbuttondown', () => {
-          if (!this.isJumping) {
+          if (!this.isJumping && !(this.el.components['sit-ability'] && this.el.components['sit-ability'].isSitting)) {
             this.isJumping = true;
             this.jumpVelocity = 7;
           }
@@ -258,6 +253,8 @@
       },
       tick: function (time, delta) {
         if (!delta) return;
+        if (this.el.components['sit-ability'] && this.el.components['sit-ability'].isSitting) return;
+
         const dt = delta / 1000;
         const pos = this.el.object3D.position;
 
@@ -274,6 +271,64 @@
           if (pos.y < this.groundY) {
             pos.y = this.groundY;
           }
+        }
+      },
+      remove: function () {
+        window.removeEventListener('keydown', this.onKeyDown);
+      }
+    });
+
+    // Sit in chairs
+    AFRAME.registerComponent('sit-ability', {
+      init: function () {
+        this.isSitting = false;
+        this.chairs = [];
+
+        setTimeout(() => {
+          this.chairs = Array.from(document.querySelectorAll('.chair'));
+        }, 500);
+
+        this.onKeyDown = (e) => {
+          if (e.code === 'KeyE') this.toggleSit();
+        };
+        window.addEventListener('keydown', this.onKeyDown);
+
+        // VR: B button (right) or Y button (left) to sit
+        this.el.sceneEl.addEventListener('bbuttondown', () => this.toggleSit());
+        this.el.sceneEl.addEventListener('ybuttondown', () => this.toggleSit());
+      },
+      toggleSit: function () {
+        if (this.isSitting) {
+          // Stand up
+          this.isSitting = false;
+          this.el.object3D.position.y = 0;
+          return;
+        }
+
+        // Find nearest chair
+        const pos = this.el.object3D.position;
+        let nearest = null;
+        let nearestDist = 1.5;
+
+        for (const chair of this.chairs) {
+          const chairPos = new THREE.Vector3();
+          chair.object3D.getWorldPosition(chairPos);
+          const dist = Math.sqrt(Math.pow(pos.x - chairPos.x, 2) + Math.pow(pos.z - chairPos.z, 2));
+          if (dist < nearestDist) {
+            nearestDist = dist;
+            nearest = chair;
+          }
+        }
+
+        if (nearest) {
+          const chairPos = new THREE.Vector3();
+          nearest.object3D.getWorldPosition(chairPos);
+          const sitY = parseFloat(nearest.getAttribute('data-sit-y') || '0.6');
+          
+          this.el.object3D.position.x = chairPos.x;
+          this.el.object3D.position.z = chairPos.z - 0.2; // Sit slightly forward of the seat center
+          this.el.object3D.position.y = sitY;
+          this.isSitting = true;
         }
       },
       remove: function () {
