@@ -1,15 +1,20 @@
-# VR Movie Theater
+# VR IMAX Theater
 
-A full virtual reality movie theater experience built with [A-Frame](https://aframe.io/).
+An immersive IMAX-style virtual reality movie theater built with [A-Frame](https://aframe.io/).
 
-Explore the lobby, get tickets at the booth, grab popcorn and snacks at the concession stand, then walk into the auditorium to watch a movie on the big screen. Works in a browser and supports VR headsets via WebXR.
+Explore the lobby, get tickets at the booth, grab popcorn and snacks at the concession stand, then enter the massive IMAX auditorium. The screen is huge and fills your view, with stadium seating that rises toward the back for the best seats.
+
+Works in a browser and supports VR headsets via WebXR.
 
 ## What's Included
 
-- **Lobby** with lighting and atmosphere
-- **Ticket booth** where you buy tickets
-- **Concession stand** with popcorn machine, popcorn buckets, snacks, and drinks
-- **Auditorium** with rows of seats, curtains, and a big movie screen
+- **Lobby** with IMAX branding and lighting
+- **Ticket booth**
+- **Concession stand** with popcorn machine, buckets, snacks, and drinks
+- **IMAX auditorium** with:
+  - Massive screen that fills your field of view
+  - Stadium seating (higher rows toward the back)
+  - Dark immersive environment
 - Sample movie: *Big Buck Bunny*
 
 ## How to Use
@@ -17,7 +22,8 @@ Explore the lobby, get tickets at the booth, grab popcorn and snacks at the conc
 1. Open `index.html` in a modern browser (Chrome or Firefox recommended).
 2. Click the **Enter VR** button (bottom right) to enter VR mode if you have a headset.
 3. Use WASD keys or your VR controller joystick to walk around.
-4. Start in the lobby — check out the ticket booth and concessions, then walk through the doorway into the theater.
+4. Start in the lobby — check out the ticket booth and concessions, then walk through the IMAX doorway.
+5. Sit in the **back rows** for the best immersive view of the giant screen.
 
 ## Hosting on GitHub Pages
 
@@ -29,8 +35,8 @@ Explore the lobby, get tickets at the booth, grab popcorn and snacks at the conc
 ## Customizing
 
 - **Change the movie**: In `index.html`, find the `<a-video>` tag and replace the `src` with your own video URL (must be publicly accessible, preferably MP4).
-- **Add more details**: Edit the boxes, cylinders, and text in the scene to add more snacks, posters, or decorations.
-- **Better models**: You can import 3D models (glTF) for nicer chairs, popcorn machines, etc.
+- **Add more details**: Edit the geometry to add more seats, posters, or decorations.
+- **Better models**: Import glTF models for higher-quality chairs, machines, etc.
 
 ## Notes
 
@@ -38,4 +44,4 @@ Explore the lobby, get tickets at the booth, grab popcorn and snacks at the conc
 - For the best VR experience, use a headset that supports WebXR.
 - Keep videos reasonable in size and resolution for smoother playback.
 
-Have fun at the virtual cinema!
+Enjoy the ultimate movie experience!
