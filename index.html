@@ -15,40 +15,41 @@
   <a-scene background="color: #050508" vr-mode-ui="enabled: true" renderer="antialias: true">
 
     <!-- Lighting -->
-    <a-light type="ambient" color="#888" intensity="0.8"></a-light>
-    <a-light type="directional" color="#fff" intensity="0.6" position="5 10 5"></a-light>
-    <a-light type="point" color="#ffeeaa" intensity="1" position="0 5 0" distance="30"></a-light>
+    <a-light type="ambient" color="#aaa" intensity="1"></a-light>
+    <a-light type="directional" color="#fff" intensity="0.7" position="5 15 5"></a-light>
+    <a-light type="point" color="#ffeeaa" intensity="1.2" position="0 6 0" distance="40"></a-light>
 
     <!-- ==================== 3D CINEMA MODEL ==================== -->
     <!-- Model by Comicaroid (Sketchfab) - CC Attribution -->
+    <!-- Positioned and scaled to fill the old theater space -->
     <a-entity 
       gltf-model="cinema.glb" 
-      position="0 -1 0" 
+      position="0 0 0" 
       rotation="0 0 0" 
-      scale="5 5 5">
+      scale="8 8 8">
     </a-entity>
 
-    <!-- Movie screen -->
+    <!-- Movie screen (in front of where seats should be) -->
     <a-video
       id="movieScreen"
       src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4"
-      width="16"
-      height="9"
-      position="0 4 -10"
+      width="18"
+      height="10"
+      position="0 5 -15"
       material="side: front; shader: flat"
     ></a-video>
 
-    <!-- Invisible floor so you don't fall through -->
-    <a-box position="0 -0.5 0" width="60" height="1" depth="60" color="#000" visible="false"></a-box>
+    <!-- Invisible floor -->
+    <a-box position="0 -0.2 0" width="80" height="0.4" depth="80" color="#000" visible="false"></a-box>
 
     <!-- ==================== PLAYER / CONTROLS ==================== -->
-    <!-- Spawn inside the theater (center of the seating area) -->
+    <!-- Spawn in the middle of the theater seating area -->
     <a-entity id="rig" 
-              movement-controls="fly: false; speed: 0.15" 
-              position="0 1 2"
+              movement-controls="fly: false; speed: 0.18" 
+              position="0 1 5"
               jump-ability>
       <a-entity id="camera" camera look-controls="pointerLockEnabled: true" position="0 1.6 0">
-        <a-cursor color="#ffffff" raycaster="far: 40"></a-cursor>
+        <a-cursor color="#ffffff" raycaster="far: 50"></a-cursor>
       </a-entity>
 
       <!-- VR Controllers -->
@@ -56,10 +57,10 @@
       <a-entity id="rightHand" hand-controls="hand: right; handModelStyle: lowPoly; color: #ffcccc"></a-entity>
     </a-entity>
 
-    <!-- Welcome text (inside the theater) -->
+    <!-- Welcome text -->
     <a-text
-      value="Welcome!\n\nYou are inside the theater.\nPC: WASD to move, Space to jump\nVR: Thumbstick to move, A/X to jump\n\nLook toward the screen!"
-      position="0 3 4"
+      value="You should be inside the theater now!\n\nPC: WASD to move, Space to jump\nVR: Thumbstick to move, A/X to jump\n\nLook around for the seats and screen."
+      position="0 3 7"
       rotation="0 180 0"
       align="center"
       color="#ffffff"
