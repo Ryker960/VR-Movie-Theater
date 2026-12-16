@@ -21,7 +21,6 @@
 
     <!-- ==================== 3D CINEMA MODEL ==================== -->
     <!-- Model by Comicaroid (Sketchfab) - CC Attribution -->
-    <!-- Scaled up because Sketchfab models are often small -->
     <a-entity 
       gltf-model="cinema.glb" 
       position="0 -1 0" 
@@ -35,17 +34,18 @@
       src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4"
       width="16"
       height="9"
-      position="0 4 -12"
+      position="0 4 -10"
       material="side: front; shader: flat"
     ></a-video>
 
     <!-- Invisible floor so you don't fall through -->
-    <a-box position="0 -1 0" width="60" height="1" depth="60" color="#000" visible="false"></a-box>
+    <a-box position="0 -0.5 0" width="60" height="1" depth="60" color="#000" visible="false"></a-box>
 
     <!-- ==================== PLAYER / CONTROLS ==================== -->
+    <!-- Spawn inside the theater (center of the seating area) -->
     <a-entity id="rig" 
               movement-controls="fly: false; speed: 0.15" 
-              position="0 0 10"
+              position="0 1 2"
               jump-ability>
       <a-entity id="camera" camera look-controls="pointerLockEnabled: true" position="0 1.6 0">
         <a-cursor color="#ffffff" raycaster="far: 40"></a-cursor>
@@ -56,14 +56,14 @@
       <a-entity id="rightHand" hand-controls="hand: right; handModelStyle: lowPoly; color: #ffcccc"></a-entity>
     </a-entity>
 
-    <!-- Welcome text -->
+    <!-- Welcome text (inside the theater) -->
     <a-text
-      value="Welcome to the Cinema!\n\nThe 3D model is now loaded.\nPC: WASD to move, Space to jump, mouse to look\nVR: Thumbstick to move, A/X to jump\n\nLook around - you should see the real theater!"
-      position="0 3 12"
+      value="Welcome!\n\nYou are inside the theater.\nPC: WASD to move, Space to jump\nVR: Thumbstick to move, A/X to jump\n\nLook toward the screen!"
+      position="0 3 4"
       rotation="0 180 0"
       align="center"
       color="#ffffff"
-      width="10"
+      width="8"
     ></a-text>
 
   </a-scene>
